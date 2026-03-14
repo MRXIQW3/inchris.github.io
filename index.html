@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inchris | Проклятое кольцо</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #111111;
+            --bg-card: #1e1e1e;
+            --bg-light: #2d2d2d;
+            --text-primary: #f0f0f0;
+            --text-secondary: #bbbbbb;
+            --text-muted: #888888;
+            --border: #4a4a4a;
+            --border-strong: #777777;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            --font-head: 'Cinzel', serif;
+            --font-body: 'Roboto', sans-serif;
+            --ink: #d4d4d4;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 30% 40%, #2a2a2a 0%, #0a0a0a 90%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 10px);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/></filter><rect width="200" height="200" filter="url(%23noise)" opacity="0.03"/></svg>');
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--border-strong);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            text-shadow: 0 0 5px #aaa;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1.1rem;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            border-bottom-color: var(--text-primary);
+        }
+
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .hero h1 {
+            font-family: var(--font-head);
+            font-size: 4.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0 #2a2a2a, 5px 5px 0 #000;
+            color: #ffffff;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text-secondary);
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: #2f2f2f;
+            border: 3px solid #aaaaaa;
+            color: #ffffff;
+            font-family: var(--font-head);
+            font-size: 2.5rem;
+            font-weight: 700;
+            padding: 25px 80px;
+            border-radius: 70px;
+            text-decoration: none;
+            box-shadow: 0 15px 20px -10px black, 0 0 0 1px #5a5a5a inset;
+            transition: all 0.2s ease;
+            letter-spacing: 5px;
+        }
+
+        .btn-download:hover {
+            background: #3f3f3f;
+            border-color: #ffffff;
+            box-shadow: 0 20px 25px -12px black, 0 0 15px #aaaaaa;
+            transform: scale(1.03);
+        }
+
+        .btn-download i {
+            margin-right: 15px;
+            color: #ccc;
+        }
+
+        .version-info {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #888;
+        }
+
+        /* Новая секция сюжета */
+        .lore {
+            padding: 80px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .lore h2 {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #e0e0e0;
+            text-shadow: 2px 2px 0 #222, 4px 4px 0 #000;
+        }
+
+        .lore-story {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            font-size: 1.3rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            border-left: 4px solid #777;
+            padding-left: 30px;
+            line-height: 1.8;
+        }
+
+        .deities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .deity-card {
+            background: #1a1a1a;
+            border: 1px solid #4a4a4a;
+            border-radius: 25px;
+            padding: 30px 20px;
+            transition: 0.3s;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .deity-card:hover {
+            border-color: #aaaaaa;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px #000;
+        }
+
+        .deity-card i {
+            font-size: 3.5rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .deity-card h3 {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            color: #dddddd;
+            margin-bottom: 15px;
+        }
+
+        .deity-card p {
+            color: #b0b0b0;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        h2 {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #e0e0e0;
+            text-shadow: 2px 2px 0 #222, 4px 4px 0 #000;
+            letter-spacing: 2px;
+        }
+
+        .wiki-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: #222;
+            border: 2px solid #4a4a4a;
+            color: #ccc;
+            font-family: var(--font-head);
+            font-size: 1.3rem;
+            padding: 12px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: #4a4a4a;
+            border-color: #aaa;
+            color: white;
+            box-shadow: 0 0 15px #888;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .wiki-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .wiki-card {
+            background: #1a1a1a;
+            border: 1px solid #4a4a4a;
+            border-radius: 25px;
+            padding: 30px 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wiki-card:hover {
+            border-color: #aaaaaa;
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 30px #000;
+        }
+
+        .wiki-card h3 {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            color: #dddddd;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #777;
+            padding-bottom: 10px;
+        }
+
+        .wiki-card p {
+            color: #b0b0b0;
+            margin-bottom: 15px;
+        }
+
+        .wiki-card i {
+            color: #aaa;
+            margin-right: 10px;
+        }
+
+        .wiki-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #2f2f2f;
+            color: #ccc;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid #666;
+        }
+
+        .download-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .download-card {
+            background: #1a1a1a;
+            border: 2px solid #4a4a4a;
+            border-radius: 40px;
+            padding: 40px 30px;
+            width: 280px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .download-card:hover {
+            border-color: #aaa;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #666;
+        }
+
+        .download-card i {
+            font-size: 4rem;
+            color: #ccc;
+        }
+
+        .download-card h3 {
+            font-size: 2rem;
+            margin: 20px 0;
+            color: #ddd;
+        }
+
+        .download-card .version-info {
+            color: #888;
+        }
+
+        .btn-small {
+            display: inline-block;
+            background: #2f2f2f;
+            border: 1px solid #777;
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-small:hover {
+            background: #3f3f3f;
+            border-color: #aaa;
+            box-shadow: 0 0 10px #888;
+        }
+
+        footer {
+            background: #0a0a0a;
+            padding: 50px 0 20px;
+            border-top: 3px solid #4a4a4a;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: #888;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .social i {
+            font-size: 2rem;
+            margin: 0 10px;
+            color: #666;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .social i:hover {
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            color: #555;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a2a;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .btn-download { font-size: 1.8rem; padding: 15px 40px; }
+            h2 { font-size: 2.2rem; }
+            .nav-container { flex-direction: column; gap: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .btn-download { font-size: 1.4rem; padding: 12px 25px; }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        .fade-up.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <div class="logo"><i class="fas fa-ring"></i> INCHRIS</div>
+            <div class="nav-links">
+                <a href="#home">Главная</a>
+                <a href="#lore">Сюжет</a>
+                <a href="#wiki">Вики</a>
+                <a href="#download">Скачать</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>ПРОКЛЯТОЕ КОЛЬЦО</h1>
+            <p>Ты — обычный смертный, нашедший древний артефакт. Кольцо шепчет, оно требует крови богов. Только пройдя испытания и убив трёх небожителей, ты сможешь либо снять проклятие, либо стать новым божеством.</p>
+            <a href="https://drive.usercontent.google.com/download?id=1fbYuxCoqfRIX7h_kHwhk9TD96JY9TYyk&export=download&authuser=0" download class="btn-download">
+                <i class="fas fa-download"></i> ВОЙТИ В ЛЕГЕНДУ
+            </a>
+        <div style="text-align: center; margin-top: 10px; font-size: 1rem; color: #aaa;">
+            ⚠️ Файл 778 МБ. После перехода нажмите "Скачать" на странице Google.
+        </div>
+            <div class="version-info">Версия 1.0.0 • 778 Мб</div>   
+        </div>
+    </section>
+
+    <!-- Новая секция сюжета -->
+    <section id="lore" class="lore">
+        <div class="container"> 
+            <h2>🔮 ЛЕГЕНДА О КОЛЬЦЕ</h2>
+            <div class="lore-story">
+                <p>В глубинах забытого склепа ты нашёл кольцо из чёрного металла, переливающегося багровыми искрами. Едва коснувшись его, ты услышал шёпот: «Освободи нас... или стань нами». Кольцо срослось с пальцем, и в сознание хлынули видения — три трона, три бога, три смерти.</p>
+                <p>Древнее пророчество гласит: тот, кто наденет Кольцо Судеб, обязан пройти Путь Крови — убить трёх небожителей, чьи жизни поддерживают мироздание. Только тогда проклятие обратится в дар, и ты либо сгинешь, либо возвысишься до уровня бога. Но каждое убитое божество будет менять тебя, наполняя силой и тьмой.</p>
+                <p>Вот имена тех, кто ждёт тебя в чертогах вечности:</p>
+            </div>
+
+            <div class="deities-grid">
+                <div class="deity-card">
+                    <i class="fas fa-sun"></i>
+                    <h3>Игнис, Бог Огня</h3>
+                    <p>Повелитель Огня и Хаоса. Обитает в пылающей крепоси. Ослепляет своей красотой, но его сердце источает тьму. Победив, ты получишь способность видеть ложь.</p>
+                </div>
+                <div class="deity-card">
+                    <i class="fas fa-moon"></i>
+                    <h3>Левиафан, Повелитель Морей</h3>
+                    <p>Хранитель всех вод. Обитает в «Затонувших руинах» в океане. Он является в виде тысячи личин. После победы ты научишься управлять чужими снами.</p>
+                </div>
+                <div class="deity-card">
+                    <i class="fas fa-skull"></i>
+                    <h3>Королева Валькирий</h3>
+                    <p>Благародная владычица Серебряного подземелья, которая не станет тратить время на слабаков. Чтобы она соизволила вытащить меч, тебе придётся доказать свою доблесть</p>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 40px; font-style: italic; color: #aaa;">Но помни: каждый убитый бог приближает тебя либо к божественности, либо к безумию. Кольцо выберет само.</p>
+        </div>
+    </section>
+
+    <section id="wiki">
+        <div class="container">
+            <h2>📚 МИНИ-ВИКИПЕДИЯ</h2>
+            
+            <div class="wiki-tabs">
+                <div class="tab-btn active" data-tab="quests">Квесты</div>
+                <div class="tab-btn" data-tab="locations">Локации</div>
+                <div class="tab-btn" data-tab="classes">Классы</div>
+                <div class="tab-btn" data-tab="bestiary">Бестиарий</div>
+            </div>
+
+            <div id="quests" class="tab-content active">
+                <div class="wiki-grid">
+                    <div class="wiki-card"><div class="wiki-badge">Сюжет</div><h3><i class="fas fa-crown"></i> Тиран Богов</h3><p>Цепочка из 3 квестов. Тень прошлого нависла над миром. Найдите всех 3 Боссов, и убейти их.</p><p><i class="fas fa-map-marker-alt"></i> Начало: Старый трактир</p></div>
+                    <div class="wiki-card"><div class="wiki-badge">Побочный</div><h3><i class="fas fa-skull"></i> Призрачная охота</h3><p>Убейте всех боссов в игре.</p></div>
+                    <div class="wiki-card"><div class="wiki-badge">Скрытый</div><h3><i class="fas fa-scroll"></i> Забытая библиотека</h3><p>Найдите 3 свитка с заклинаниями, разбросанные по миру, чтобы открыть доступ к секретной магии.</p></div>
+                    <div class="wiki-card"><div class="wiki-badge">Оружейный</div><h3><i class="fas fa-mask"></i> Клинки ночи</h3><p>Скрафтите Халитовый клинок, что-бы победить всех богов.</p></div>
+                    <div class="wiki-card"><div class="wiki-badge">Магия</div><h3><i class="fas fa-hat-wizard"></i> Башня мага №2</h3><p>Собирите полный комплект Легендарных заклинаний.</p></div>
+                    <div class="wiki-card"><div class="wiki-badge">Броня</div><h3><i class="fas fa-poo"></i> Божественный реквием</h3><p>Убейте Игниса, и скрафтите полный сет его брони</p></div>
+                </div>
+            </div>
+
+            <div id="locations" class="tab-content">
+                <div class="wiki-grid">
+                    <div class="wiki-card"><h3><i class="fas fa-mountain"></i> Затонувший город</h3><p> Руины под водой. Заселены диплингами разных видов и коралловыми големами. В центре находится Алтарь Бездны для призыва босса — Левиафана</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-tree"></i> Горящая арена</h3><p>Многоуровневая арена из незерских блоков. На нижних этажах обитают стражи — Восставшие из огня (Ignited Revenant). Собранный с них Пепел нужно бросить в Алтарь Огня на верхнем ярусе, чтобы призвать главного босса — Игниса</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-water"></i> Разрушенная цитадель</h3><p>Фиолетовая крепость. На верхних уровнях находятся Эндер-големы (мини-боссы) и насекомые Эндермаптеры. На нижнем, скрытом уровне обитает главный страж — Эндер-защитник</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-chess-board"></i> Морозная тюрьма</h3><p>Ледяная структура, населенная Драуграми. Внутри можно найти могилу, при взаимодействии с которой появляется босс — Маледикт</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-city"></i> Акрополь</h3><p>Большая каменная структура с колоннами. Там обитает босс — Сцилла</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-dungeon"></i> Кузница душ</h3><p> Большая кузница. Внутри спит босс — Незеритовое Чудовище. Вокруг разбросаны Древние обломки, а под основной ареной есть секретная комната с лутом и мини-версией босса</p></div>
+                </div>
+            </div>
+
+            <div id="classes" class="tab-content">
+                <div class="wiki-grid">
+                    <div class="wiki-card"><h3><i class="fas fa-shield-alt"></i> Воин</h3><p>Мастер ближнего боя. Может быть танком или берсерком. Перки: железная кожа, мощный удар.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-hat-wizard"></i> Колдун</h3><p>Использует магию огня, льда и молнии. На высоких уровнях открывается магия времени.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-running"></i> Нинистр</h3><p> Поддерживающий класс, который вдохновляет союзников музыкой, накладывает баффы и ослабляет врагов.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-leaf"></i> Чернокнижник</h3><p>Темный маг, поднимающий мертвецов и использующий магию смерти и разложения.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-crosshairs"></i> Охотник</h3><p>Класс дальнего боя, наносящий высокий урон с расстояния из лука. Предпочитает легкую броню.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-dragon"></i> Шаман</h3><p>Древний заклинатель, черпающий силу из духов природы и стихий. В отличие от академичных магов, Шаман вступает в прямой диалог с миром.</p></div>
+                </div>
+            </div>
+
+            <div id="bestiary" class="tab-content">
+                <div class="wiki-grid">
+                    <div class="wiki-card"><h3><i class="fas fa-dragon"></i> Восставший из огня</h3><p>Огромный запас здоровья (для обычного моба), высокий урон в ближнем бою и критический взрыв при смерти или в ярости. Взрыв может уничтожить даже зачарованную броню и мгновенно убить неосторожного игрока.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-ghost"></i> Огненный берсерк</h3><p>Более быстрая и агрессивная версия Revenant. Он быстрее бегает, наносит больше ударов и так же опасно взрывается.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-dog"></i> Коболетон</h3><p>Очень быстрый, прыгучий и стреляет копьями. Проблема в том, что они почти всегда появляются группой по 2-4 особи. Если один коболетон начинает кидать копья, вы получаете урон с задержкой, и увернуться от залпа нескольких сразу очень сложно.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-fire"></i> Червь Пустоты</h3><p>Огромный по размерам, выбивает игрока вверх (что в Энде часто равно падению в пустоту). У него много здоровья, и сражаться с ним на летающих островах крайне опасно из-за риска упасть.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-spider"></i> Эндермаптера</h3><p>Летающие насекомые. Они быстрые, ядовитые и атакуют роем. Если вы без хорошего лука или меча с разящим клинком, рой эндермаптер может убить вас за считанные секунды, наложив сильный яд.</p></div>
+                    <div class="wiki-card"><h3><i class="fas fa-skull"></i> Амон</h3><p>Маг, напоминающий жреца. Он атакует магическими снарядами, телепортируется и призывает щупальца из земли. Если его не убить быстро, он измотает вас постоянными атаками с расстояния.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download">
+        <div class="container">
+            <h2>⚡ ЗАБРАТЬ СБОРКУ ⚡</h2>
+            <p style="text-align: center; font-size: 1.3rem; margin-bottom: 30px; color: #ccc;">Скачай и стань частью легенды о Кольце.</p>
+            <div class="download-options">
+                <div class="download-card">
+                    <i class="fas fa-cloud-download-alt"></i>
+                    <h3>Прямая ссылка</h3>
+                    <p>Яндекс.Диск</p>
+                    <div class="version-info">22 ГБ</div>
+                    <a href="#" class="btn-small" onclick="alert('Скачивание начато (демо)'); return false;">Скачать</a>
+                </div>
+                <div class="download-card">
+                    <i class="fas fa-magnet"></i>
+                    <h3>Torrent</h3>
+                    <p>Сидов: 10</p>
+                    <div class="version-info">раздача 24/7</div>
+                    <a href="#" class="btn-small" onclick="alert('Magnet-ссылка (демо)'); return false;">Magnet</a>
+                </div>
+                <div class="download-card">
+                    <i class="fas fa-box"></i>
+                    <h3>Lite-версия</h3>
+                    <p>Без текстур 4K</p>
+                    <div class="version-info">14 ГБ</div>
+                    <a href="#" class="btn-small" onclick="alert('Lite версия (демо)'); return false;">Скачать Lite</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px; background: #1a1a1a; padding: 20px; border-radius: 50px; border: 1px solid #4a4a4a;">
+                <p style="font-size: 1.2rem; color: #ccc;">🔑 Пароль от архива: <strong style="background: #2a2a2a; padding: 5px 20px; border-radius: 30px; color: #fff; border:1px solid #666;">inchris</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">INCHRIS</div>
+                <div class="footer-links">
+                    <a href="#home">Главная</a>
+                    <a href="#lore">Сюжет</a>
+                    <a href="#wiki">Вики</a>
+                    <a href="#download">Скачать</a>
+                    <a href="#" onclick="alert('Ты нашёл скрытую записку: „Кольцо ищет достойного“.'); return false;">Секрет</a>
+                </div>
+                <div class="social">
+                    <i class="fab fa-discord" onclick="alert('Дискорд-сервер для избранных');"></i>
+                    <i class="fab fa-telegram" onclick="alert('Телеграм-чат проклятых');"></i>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 — Inchris. Только для тех, кто готов бросить вызов богам.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                contents.forEach(c => {
+                    c.classList.remove('active');
+                    if (c.id === target) c.classList.add('active');
+                });
+            });
+        });
+
+        const faders = document.querySelectorAll('.wiki-card, .download-card, .hero, h2, .deity-card, .lore-story');
+        faders.forEach(el => el.classList.add('fade-up'));
+
+        const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+        const appearOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('appear');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => appearOnScroll.observe(fader));
+    </script>
+</body>
+</html>
